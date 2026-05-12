@@ -1,7 +1,8 @@
-export interface User {
-  id: number;
-  email: string;
-  password: string; // hashed password
-}
+import mongoose from "mongoose";
 
-export const users: User[] = [];
+const userSchema = new mongoose.Schema({
+  email: { type: String, required: true, unique: true },
+  password: { type: String, required: true },
+});
+
+export const User = mongoose.model("User", userSchema);
